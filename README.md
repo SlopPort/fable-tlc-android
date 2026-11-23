@@ -10,6 +10,14 @@ Punktem odniesienia jest konkretne wydanie Windows x86, identyfikowane przez SHA
 
 Warunek zgodności 1:1 dla badanego zakresu to porównanie bajt po bajcie z kodem referencyjnym i podanie pokrycia. Relokacje wymagane przez loader należy wykazywać osobno. Testy wykonania mają dodatkowo porównywać wyniki dla tych samych wejść. Natywny benchmark ARM poniżej mierzy czas CPU syntetycznego obciążenia. Wykonanie kodu x86 na Androidzie pozostaje celem projektu.
 
+## Identyfikacja pliku referencyjnego
+
+Skrypt zapisuje na standardowym wyjściu SHA-256 całego PE32 x86 oraz zakresy i SHA-256 sekcji kodu w pliku. Porównanie dwóch raportów pozwala zweryfikować kopię przed uruchomieniem na Androidzie. Raport pomija ścieżkę pliku. Pomiar dotyczy bajtów na dysku, w tym dopełnienia sekcji, i poprzedza relokacje w pamięci.
+
+```powershell
+python ./fingerprint.py ../Fable.exe
+```
+
 ## Uruchomienie
 
 W PowerShell wskaż GCC dla Windows i katalog konkretnej wersji Android NDK. Skrypt kompiluje test dla Windows, sprawdza jego wynik i buduje pliki wykonywalne dla ARMv7 i ARM64 (Android API 23). Parametr `-Adb` dodatkowo uruchamia zgodny plik na jednym autoryzowanym urządzeniu i usuwa go po próbie.
