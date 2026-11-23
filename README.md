@@ -4,6 +4,12 @@ Lokalne laboratorium testów przenośności i wydajności natywnego kodu dla Win
 
 Kod i dokumentację przygotował ChatGPT (Codex). Historia Git używa technicznej tożsamości SlopPort AI. W raportach z urządzeń wystarczą model, ABI, poziom API i wynik testu. Identyfikatory ADB, nazwa konta i ścieżki z profilu użytkownika powinny zostać lokalnie.
 
+## Cel zgodności kodu maszynowego 1:1 na Androidzie
+
+Punktem odniesienia jest konkretne wydanie Windows x86, identyfikowane przez SHA-256 pliku wykonywalnego. Na Androidzie ARM celem jest uruchamianie identycznych bajtów x86 jako kodu gościa przez warstwę emulacji lub translacji instrukcji. Kod ARM generowany podczas translacji ma własne kodowanie instrukcji.
+
+Warunek zgodności 1:1 dla badanego zakresu to porównanie bajt po bajcie z kodem referencyjnym i podanie pokrycia. Relokacje wymagane przez loader należy wykazywać osobno. Testy wykonania mają dodatkowo porównywać wyniki dla tych samych wejść. Natywny benchmark ARM poniżej mierzy czas CPU syntetycznego obciążenia. Wykonanie kodu x86 na Androidzie pozostaje celem projektu.
+
 ## Uruchomienie
 
 W PowerShell wskaż GCC dla Windows i katalog konkretnej wersji Android NDK. Skrypt kompiluje test dla Windows, sprawdza jego wynik i buduje pliki wykonywalne dla ARMv7 i ARM64 (Android API 23). Parametr `-Adb` dodatkowo uruchamia zgodny plik na jednym autoryzowanym urządzeniu i usuwa go po próbie.
