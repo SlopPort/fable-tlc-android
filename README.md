@@ -1,6 +1,6 @@
 # SlopPort
 
-Projekt natywnego portu Fable: The Lost Chapters na Androida. Kod i dokumentację przygotowuje ChatGPT (Codex). Techniczna tożsamość Git: SlopPort AI. Dane gry, identyfikatory urządzeń i dane osobowe nie trafiają do repozytorium.
+Projekt natywnego portu Fable: The Lost Chapters na Androida. Autor: **[SlopPort](https://github.com/SlopPort)**. Kod i dokumentację przygotowują modele LLM: ChatGPT (Codex) i Claude. Dane gry, identyfikatory urządzeń i dane osobowe nie trafiają do repozytorium.
 
 ## Cel nadrzędny
 
@@ -87,3 +87,7 @@ Kontrakt współrzędnych i transformacji sprawdzono na obu ARM: po 1107 zgodno�
 ## Zgodność
 
 Priorytetem jest natywny kod ARM i zgodność zachowania z wydaniem Windows. Identyczne bajty instrukcji x86 i ARM nie są możliwe w natywnym porcie. Dotychczasowy dokumentowany cel emulacji x86 zastępuje natywny port wskazany przez użytkownika. `fingerprint.py` nadal identyfikuje oryginalny PE32 i sekcje kodu; dawne `probe.c` i `build.ps1` są tylko syntetycznym benchmarkiem, nie silnikiem gry.
+
+---
+
+**SlopPort** · 2026 · nieoficjalny projekt fanowski, niezwiązany z właścicielami marki Fable. / Unofficial fan project, not affiliated with the owners of Fable.
