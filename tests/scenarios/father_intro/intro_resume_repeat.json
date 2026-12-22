@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "intro_resume_repeat",
+  "rule": "father_intro_boundary",
+  "initial_state": {"intro_flag": 0},
+  "events": [
+    {"reached_commit_boundary": false},
+    {"reached_commit_boundary": false},
+    {"reached_commit_boundary": true},
+    {"reached_commit_boundary": true},
+    {"reached_commit_boundary": false},
+    {"reached_commit_boundary": true}
+  ]
+}

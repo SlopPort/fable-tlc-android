@@ -1,0 +1,2 @@
+# Local host-side oracle and synthetic-vector generator; never packaged in APK.
+lzokay==2.1.0

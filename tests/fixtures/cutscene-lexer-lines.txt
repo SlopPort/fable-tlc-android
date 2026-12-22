@@ -1,0 +1,24 @@
+
+FadeOut
+GamePause 0.5
+HERO.Teleport MARK,FALSE
+HERO.Teleport
+A.B x,y
+A.B
+ A.B x
+A .B x
+A.B x.y
+Say 'hello, world', TRUE
+Say a b,c d
+Say 'a''b',x
+Say 'unfinished, quote
+Say a,,c,
+Say a\tb, c
+Cmd 0,1,2,3,4,5,6,7,8,9,TEN,ELEVEN
+Next x
+Next 0,1,2,3,4,5,6,7,8,9,PLUS,TAIL
+Wrap 0,1,2,3,4,5,6,7,8,9,10,11,WRAP
+DoScriptFrame1
+A.B.C x
+Say 'a,b','c d'
+Tab a	b,c

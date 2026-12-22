@@ -5,6 +5,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$PSDefaultParameterValues['Out-File:Encoding']='utf8' # PS 5.1: '>' would otherwise write UTF-16
 $expected = 'checksum=5b97d82c'
 $source = Join-Path $PSScriptRoot 'probe.c'
 $build = Join-Path $PSScriptRoot 'build'

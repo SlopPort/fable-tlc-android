@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "empty",
+  "rule": "father_intro_boundary",
+  "initial_state": {"intro_flag": 0},
+  "events": []
+}

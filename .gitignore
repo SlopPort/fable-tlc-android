@@ -6,3 +6,18 @@
 *.apk
 *.so
 *.pdb
+
+/upstream/
+__pycache__/
+*.pyc
+
+# screenshots, logs and save copies (game images, several GB)
+/docs/evidence/
+# raw data taken from the game
+/docs/reference/SCRIPT_DEF.txt
+/tools/fable_field_hashes.json
+# local
+/.claude/
+*.bak
+*.jks
+*.keystore

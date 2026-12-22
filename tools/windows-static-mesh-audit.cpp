@@ -1,0 +1,7 @@
+// Reconstructed native reader coverage; never executes original game code.
+#include "../native/mesh.hpp"
+#include <fstream>
+#include <iostream>
+#include <iomanip>
+#include <memory>
+int main(int argc,char** argv){try{if(argc!=3)throw std::runtime_error("Expected graphics archive and query file");std::unique_ptr<FILE,decltype(&fclose)> file(fopen(argv[1],"rb"),fclose);slopport::Input input(file.get());std::ifstream queries(argv[2]);if(!queries)throw std::runtime_error("Cannot open mesh queries");std::string line;size_t count=0;while(std::getline(queries,line)){if(line.empty())continue;if(line.size()>512||++count>20000)throw std::runtime_error("Mesh query limit");auto split=line.find('\t');if(split==std::string::npos)throw std::runtime_error("Invalid mesh query");auto bank=line.substr(0,split);size_t end=0;auto value=std::stoull(line.substr(split+1),&end);if(end!=line.size()-split-1||value>UINT32_MAX)throw std::runtime_error("Invalid mesh identifier");auto id=uint32_t(value);std::cout<<"{\"id\":"<<id;try{auto entry=slopport::meshEntryById(input,bank,id);auto mesh=slopport::loadStaticMesh(input,entry);std::cout<<",\"status\":\"decoded\",\"name\":"<<std::quoted(entry.name)<<",\"report\":"<<slopport::staticMeshReport(mesh);}catch(const std::exception& e){std::cout<<",\"status\":\"rejected\",\"reason\":"<<std::quoted(e.what());}std::cout<<"}\n";}return 0;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

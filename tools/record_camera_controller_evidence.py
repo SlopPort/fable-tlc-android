@@ -1,0 +1,22 @@
+"""Bind original controller core observations to current device checks."""
+import hashlib,json,struct,zipfile
+from pathlib import Path
+from prologue_code_anchors import Pe
+def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+world=read('build/cutscene-world/device.json');facing=read('build/cutscene-facing/device.json')
+audit=read('build/camera-controller/apk-audit.json');reference=read('build/camera-controller-oracle/report.json')
+for report in [world,facing]:
+ assert report['status']=='pass' and len(report['runs'])==2
+ assert report['apk_sha256'].lower()==audit['apk_sha256']
+ assert report['tests_sha256'].lower()==sha('build/android/SlopPort-tests.apk')
+assert {row['abi'] for row in world['runs']}=={'armeabi-v7a','arm64-v8a'}
+assert all(row['result']['camera_controller_observations']==6144 and row['result']['camera_pose_observations']==2132 and row['result']['camera_math_observations']==4096 and row['result']['macro5_complete'] for row in world['runs'])
+with zipfile.ZipFile('build/android/SlopPort-tests.apk') as archive:
+ for name,key in [('inputs','inputs_sha256'),('reference','trace_sha256')]:
+  assert hashlib.sha256(archive.read('assets/camera-controller-'+name+'.tsv')).hexdigest()==reference[key]
+pe=Pe('../Fable.exe');factor=struct.unpack('<f',pe.read(0x1238e00,4))[0];assert factor==0.0027777778450399637
+sources=['native/scripted-camera-controller.hpp','native/definition-jni.cpp','android/src/org/slopport/fable/NativeCameraController.java','android-test/src/org/slopport/fable/tests/CameraControllerChecks.java','android-test/src/org/slopport/fable/tests/CutsceneWorldChecks.java','tools/windows-camera-controller-oracle.cpp','tools/make_camera_controller_inputs.py','tools/verify_camera_controller_trace.py','tools/verify-cutscene-world.ps1','verify-camera-controller-oracle.ps1','build-device-tests.ps1','tools/record_camera_controller_evidence.py']
+result={'status':'pass','scope':'Step92: native scripted camera controller initialization, update core and termination predicate; no view activation.','apk':audit,'tests_sha256':sha('build/android/SlopPort-tests.apk'),'reference':reference,'world_device':world['runs'],'facing_regression':facing['runs'],'python_tests':34,'sources_sha256':{path:sha(path) for path in sources},'static_next_stage_findings':{'fov_factor_address':0x1238e00,'fov_factor':factor,'fov_factor_sha256':hashlib.sha256(pe.read(0x1238e00,4)).hexdigest(),'configuration_span_start':0x89e279,'configuration_span_end':0x89e2c6,'configuration_sha256':hashlib.sha256(pe.read(0x89e279,0x89e2c6-0x89e279)).hexdigest(),'note':'Source FOV is multiplied by float32(1/360), not degrees-to-radians. Configuration, optional override and projection are not executed/ported in this step.'},'limitations':['256 authored cases with12 update calls each, PC53 andPC64:6144 observations. Covers nonpositive/positive duration, signed deadline wrap, before/equal/after deadline, changing owner eye and absent/live/removed subjects. Not an exhaustive binary32 or all-clock-state proof.','Original0x851ED0/0x853580/0x852090 execute. Clock, entity resource lookup and subject position retrieval are authored boundaries. No full resource ownership, original point/physics lookup or moving subject integration implemented.','Native callers supply signed32 clock values and one update call. Duration units, real scheduler frequency and GamePause coupling remain unresolved; the core must not be used as elapsed-time interpolation.','Windows corpus matches116736 float components bit exactly plus termination and boundary counts. Android compares floats with absolute tolerance0.00002, FOV bits/termination/deadline metadata exactly.','FOV is copied as opaque controller data. No claim that the authored corpus FOV is a valid original view configuration; actual source conversion/projection remains separate.','Owner attachment/reset/availability, constructor resource setup, full controller lifecycle and subject/Hero lookup remain to port. Own16-word state is not an original object image or complete scene checkpoint.','No camera activation or renderer override. Macro6 UseCamera remains blocked. No full-scene playthrough, cold-save restart, full verify-device or warm-device performance check repeated. Device profile cleaned and ARM64 restored.']}
+Path('docs/evidence/week-096-camera-controller-core.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+print('Recorded controller-core evidence')

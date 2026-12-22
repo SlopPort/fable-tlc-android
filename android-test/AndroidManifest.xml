@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.slopport.fable.tests">
+ <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28" />
+ <application android:label="SlopPort native checks" android:allowBackup="false" />
+ <instrumentation android:name=".NativeChecks" android:targetPackage="org.slopport.fable" android:label="Native BIGB checks" />
+ <instrumentation android:name=".SaveRestartChecks" android:targetPackage="org.slopport.fable" android:label="Save process recovery checks" />
+ <instrumentation android:name=".WalkSaveRestartChecks" android:targetPackage="org.slopport.fable" android:label="Walk save restart checks" />
+ <instrumentation android:name=".QuestSaveChecks" android:targetPackage="org.slopport.fable" android:label="Quest save counters" />
+ <instrumentation android:name=".CutsceneChecks" android:targetPackage="org.slopport.fable" android:label="Native cutscene reader checks" />
+ <instrumentation android:name=".CutscenePauseChecks" android:targetPackage="org.slopport.fable" android:label="Original cutscene pause checks" />
+ <instrumentation android:name=".CutsceneFlagChecks" android:targetPackage="org.slopport.fable" android:label="Original cutscene flag checks" />
+ <instrumentation android:name=".CutsceneActorChecks" android:targetPackage="org.slopport.fable" android:label="Original actor resolver checks" />
+ <instrumentation android:name=".CutsceneLexerChecks" android:targetPackage="org.slopport.fable" android:label="Original lexical checks" />
+ <instrumentation android:name=".CutsceneVerbChecks" android:targetPackage="org.slopport.fable" android:label="Original verb prefix checks" />
+ <instrumentation android:name=".CutsceneFrameChecks" android:targetPackage="org.slopport.fable" android:label="Original script frame checks" />
+ <instrumentation android:name=".CutscenePumpChecks" android:targetPackage="org.slopport.fable" android:label="Original sequential pump checks" />
+ <instrumentation android:name=".CutsceneFloatChecks" android:targetPackage="org.slopport.fable" android:label="Original float conversion checks" />
+ <instrumentation android:name=".CutsceneClockChecks" android:targetPackage="org.slopport.fable" android:label="Original clock pause checks" />
+ <instrumentation android:name=".CutsceneGroupChecks" android:targetPackage="org.slopport.fable" android:label="Original staged prefix checks" />
+ <instrumentation android:name=".CutsceneStreamChecks" android:targetPackage="org.slopport.fable" android:label="Ordered command stream checks" />
+ <instrumentation android:name=".CutsceneWorldChecks" android:targetPackage="org.slopport.fable" android:label="Loaded cutscene world checks" />
+ <instrumentation android:name=".CutsceneScreenChecks" android:targetPackage="org.slopport.fable" android:label="Original screen fade checks" />
+ <instrumentation android:name=".CutsceneExtrasChecks" android:targetPackage="org.slopport.fable" android:label="Original RemoveExtras protocol checks" />
+ <instrumentation android:name=".CutsceneFacingChecks" android:targetPackage="org.slopport.fable" android:label="Original facing math checks" />
+ <instrumentation android:name=".CutsceneEntityChecks" android:targetPackage="org.slopport.fable" android:label="Original entity cache checks" />
+ <instrumentation android:name=".CutsceneRemoveChecks" android:targetPackage="org.slopport.fable" android:label="Original Remove routing" />
+</manifest>

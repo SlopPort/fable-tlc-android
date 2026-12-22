@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.slopport.fable">
+ <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28" />
+ <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+ <application android:label="SlopPort Fable" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
+  <activity android:name=".SceneActivity" android:exported="false" />
+  <activity android:name=".WalkActivity" android:exported="false" android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:configChanges="orientation|screenSize|keyboardHidden" />
+  <activity android:name=".SimulationActivity" android:exported="false" />
+  <activity android:name=".TextureActivity" android:exported="false" />
+  <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ </application>
+</manifest>

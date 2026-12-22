@@ -1,0 +1,205 @@
+# {'CDragonActionSwoopDef': 15, 'CDragonActionNapalmDef': 4, 'CDragonActionHoverDef': 1, 'CJackDragonDef': 20, 'CJackOfBladesBattleDef': 17, 'CKrakenDef': 19, 'CKrakenTentacleDef': 14}
+
+CKrakenDef  index 84
+  HeightOffset = 10.0
+  PoolRadius = 9.5
+  HeadRiseDelay = 5.0
+  HeadIdleTime = 3.0
+  LowStrikesBeforeHigh = 3
+  LowStrikeChargeLoops = 1
+  LowStrikeAttackLoops = 3
+  HighStrikeAttackLoops = 8
+  RoarLoops = 1
+  DelayBeforeLowBeam = 0.0
+  DelayBeforeHighBeam = 0.0
+  BeamExplosionRadius = 15.0
+  BeamTrackSpeed = 1.0
+  TargetingTrackSpeed = 5.0
+  BeamMouthDistLow = 2.0
+  BeamMouthDistHigh = 6.0
+  TicksBetweenBeamExplosions = 2
+  TentacleDefIndex = 000000007b64d92f0000803f
+  TentacleMaxRiseDelay = 1.0
+
+CKrakenTentacleDef  index 85
+  TentacleSmackDownTime = 8.0
+  TentacleTurnSpeed = 3.0
+  TentacleMoveSpeed = 0.1
+  TentacleStrikeAngleTolerence = 5.0
+  TentacleStrikeDistTolerence = 0.5
+  TentacleHeightOffset = 0.3
+  TentacleTimeBeforeExplosion = 1.0
+  TentacleTimeBetweenAttacks = 10.0
+  TentacleTimeBeforeObstructionRemoval = 0.5
+  TentacleObstructionRadius = 1.5
+  TentacleExplosionBodgeAngle = 5.0
+  TentacleExplosionRadius = 10.0
+  TentacleObstructionRadiusMin = 5.0
+  TentacleObstructionRadiusMax = 15.0
+
+CJackOfBladesBattleDef  index 89
+  IdealShootDistance = 0.0
+  NumGetHitsBeforeRush = 0
+  TimeBetweenShots = 0.0
+  ScreamInAirTime = 3.0
+  TimeBetweenPillars = 0.5
+  BattleFloatHeight = 0.0
+  BattleScale = 1.0
+  ScaleUpTime = 0.0
+  ScaleDownTime = 0.0
+  DeathScreamTime = 5.0
+  DeathHeight = 5.0
+  BurnDamage = 3.0
+  FlashDuration = 2.0
+  FlashBuildUpTime = 1.4
+  RushTriggerDistance = 25.0
+  RushToDistance = 19.0
+  RushAwayDistance = 15.0
+
+CDragonActionSwoopDef  index 233
+  IntoDelay = 0.0
+  OutOfDelay = 0.0
+  Distance = 0.0
+  MidPointsControlOffset = 0.0
+  StartHeight = 0.0
+  MidHeight = 0.0
+  EndHeight = 0.0
+  FlightSpeed = 0.0
+  MaxSplineProgressForSplineAdjustment = 0.0
+  MaxSplineProgressForBurninationEffect = 0.0
+  MinSplineProgressForWingFlap = 0.0
+  MaxExplosionRange = 0.0
+  ExplosionLineProjectionAngle = 0.0
+  FramesBetweenExplosions = 0
+  WindSpeed = 0.0
+
+CDragonActionHoverDef  index 233
+  WindSpeed = 0.0
+
+CDragonActionNapalmDef  index 234
+  ChargeUpTime = 0.0
+  WindSpeed = 0.0
+  TimeBeforeAddOfMouthEffect = 0.0
+  TimeBeforeAddExplosion = 0.0
+
+CDragonActionHoverDef  index 234
+  WindSpeed = 0.0
+
+CDragonActionHoverDef  index 235
+  WindSpeed = 0.0
+
+CJackDragonDef  index 243
+  MinTimeBetweenSlams = 0.0
+  MaxHitsBeforeFlyAway = 0
+  MaxFirebeamDistance = 0.0
+  MinSnapDistance = 0.0
+  MaxSnapDistance = 0.0
+  MaxTimeAtLongRangeBeforeFlyAway = 0.0
+  MaxSlamDistance = 0.0
+  MaxHoverLoops = 0
+  PercentChanceOfFakeLandingSwoop = 50.0
+  MaxTimeOnGround = 0.0
+  DragonGroundHeightOffsetBodge = 0.0
+  HoverBackOffOffset = 0.0
+  FramesBetweenBurninateUpdate = 2
+  FramesBetweenFireBeamUpdate = 4
+  HoverObstructionRadius = 0.0
+  StrafeTriggerDistance = 23.0
+  GetHitSnapBuildupTime = 0.0
+  NotHitSnapBuildupTime = 0.0
+  MaxTimeBeforeSnap = 0.0
+  MinRoarDistance = 0.0
+
+CJackOfBladesBattleDef  index 9112
+  IdealShootDistance = 5.0
+  NumGetHitsBeforeRush = 3
+  TimeBetweenShots = 2.0
+  ScreamInAirTime = 3.0
+  TimeBetweenPillars = 0.5
+  BattleFloatHeight = 4.0
+  BattleScale = 2.0
+  ScaleUpTime = 1.5
+  ScaleDownTime = 1.0
+  DeathScreamTime = 8.0
+  DeathHeight = 5.0
+  BurnDamage = 3.0
+  FlashDuration = 3.0
+  FlashBuildUpTime = 1.2
+  RushTriggerDistance = 25.0
+  RushToDistance = 19.0
+  RushAwayDistance = 10.0
+
+CKrakenDef  index 10056
+  HeightOffset = 10.5
+  PoolRadius = 8.5
+  HeadRiseDelay = 0.0
+  HeadIdleTime = 3.0
+  LowStrikesBeforeHigh = 3
+  LowStrikeChargeLoops = 1
+  LowStrikeAttackLoops = 3
+  HighStrikeAttackLoops = 8
+  RoarLoops = 1
+  DelayBeforeLowBeam = 0.0
+  DelayBeforeHighBeam = 0.0
+  BeamExplosionRadius = 10.0
+  BeamTrackSpeed = 1.8
+  TargetingTrackSpeed = 5.0
+  BeamMouthDistLow = 3.0
+  BeamMouthDistHigh = 6.0
+  TicksBetweenBeamExplosions = 5
+  TentacleDefIndex = 03000000000000009b0400009c0400007b64d92f0000803f
+  TentacleMaxRiseDelay = 1.0
+
+CKrakenTentacleDef  index 10068
+  TentacleSmackDownTime = 2.5
+  TentacleTurnSpeed = 4.0
+  TentacleMoveSpeed = 1.0
+  TentacleStrikeAngleTolerence = 10.0
+  TentacleStrikeDistTolerence = 0.5
+  TentacleHeightOffset = 0.0
+  TentacleTimeBeforeExplosion = 0.1
+  TentacleTimeBetweenAttacks = 3.0
+  TentacleTimeBeforeObstructionRemoval = 0.5
+  TentacleObstructionRadius = 2.0
+  TentacleExplosionBodgeAngle = 5.0
+  TentacleExplosionRadius = 10.0
+  TentacleObstructionRadiusMin = 5.0
+  TentacleObstructionRadiusMax = 15.0
+
+CKrakenTentacleDef  index 10080
+  TentacleSmackDownTime = 2.0
+  TentacleTurnSpeed = 5.0
+  TentacleMoveSpeed = 2.0
+  TentacleStrikeAngleTolerence = 10.0
+  TentacleStrikeDistTolerence = 0.5
+  TentacleHeightOffset = 0.0
+  TentacleTimeBeforeExplosion = 0.1
+  TentacleTimeBetweenAttacks = 2.0
+  TentacleTimeBeforeObstructionRemoval = 0.5
+  TentacleObstructionRadius = 2.0
+  TentacleExplosionBodgeAngle = 5.0
+  TentacleExplosionRadius = 10.0
+  TentacleObstructionRadiusMin = 5.0
+  TentacleObstructionRadiusMax = 15.0
+
+CJackDragonDef  index 10214
+  MinTimeBetweenSlams = 5.0
+  MaxHitsBeforeFlyAway = 5
+  MaxFirebeamDistance = 22.0
+  MinSnapDistance = 8.0
+  MaxSnapDistance = 12.0
+  MaxTimeAtLongRangeBeforeFlyAway = 7.0
+  MaxSlamDistance = 20.0
+  MaxHoverLoops = 3
+  PercentChanceOfFakeLandingSwoop = 30.0
+  MaxTimeOnGround = 15.0
+  DragonGroundHeightOffsetBodge = 0.0
+  HoverBackOffOffset = 8.0
+  FramesBetweenBurninateUpdate = 2
+  FramesBetweenFireBeamUpdate = 4
+  HoverObstructionRadius = 5.0
+  StrafeTriggerDistance = 23.0
+  GetHitSnapBuildupTime = 3.0
+  NotHitSnapBuildupTime = 1.0
+  MaxTimeBeforeSnap = 2.0
+  MinRoarDistance = 15.0

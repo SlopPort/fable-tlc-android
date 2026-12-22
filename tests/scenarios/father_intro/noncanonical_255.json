@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "noncanonical_255",
+  "rule": "father_intro_boundary",
+  "initial_state": {"intro_flag": 255},
+  "events": [
+    {"reached_commit_boundary": true},
+    {"reached_commit_boundary": false},
+    {"reached_commit_boundary": true}
+  ]
+}
